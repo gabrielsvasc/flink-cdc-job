@@ -1,0 +1,33 @@
+{
+  "stage": "infrastructure-design",
+  "unit": "u1-walking-skeleton",
+  "upstream_ids": ["NFR1.1","NFR1.2","NFR1.3","NFR2.1","NFR6.3","NFR6.2","NFR6.4","NFR6.1","NFR6.6","NFR6.5","NFR3.1","NFR5.1","NFR5.2","NFR4.1","NFR4.2","NFR4.3","NFR9.1","NFR4.5","NFR4.4","NFR7.1","NFR7.2","NFR7.3","NFR7.4","NFR8.1","NFR8.2","NFR8.3"],
+  "coverage": [
+    { "id": "NFR1.1", "status": "OK", "target": "jobmanager/taskmanager: saved state to s3://cdc-state every 10 s drives Iceberg commits" },
+    { "id": "NFR1.2", "status": "OK", "target": "monitoring-design: smoke phase time metric, 120 s threshold" },
+    { "id": "NFR1.3", "status": "N/A", "target": "measured by the U6 generator run; no U1 resource needed" },
+    { "id": "NFR2.1", "status": "OK", "target": "connect: Debezium incremental copy via the signal table in postgres" },
+    { "id": "NFR6.3", "status": "OK", "target": "postgres init script: cdc_setup / cdc_capture / cdc_checker; cdc_setup owns every source table" },
+    { "id": "NFR6.2", "status": "OK", "target": ".env from .env.example; CI secret scan stage" },
+    { "id": "NFR6.4", "status": "OK", "target": "connect: config provider reads the password from the worker environment" },
+    { "id": "NFR6.1", "status": "OK", "target": "compose.yaml ports on 127.0.0.1; CI port check stage" },
+    { "id": "NFR6.6", "status": "N/A", "target": "input validation lives in the control tool's code, not in infrastructure" },
+    { "id": "NFR6.5", "status": "OK", "target": "postgres schema scripts seed synthetic rows only" },
+    { "id": "NFR3.1", "status": "OK", "target": "taskmanager: 2 slots, parallelism set at submit" },
+    { "id": "NFR5.1", "status": "OK", "target": "compose.yaml mem_limit per service, 10 GB total; CI memory check stage" },
+    { "id": "NFR5.2", "status": "OK", "target": "monitoring-design: out-of-memory kills read after verify.sh" },
+    { "id": "NFR4.1", "status": "OK", "target": "minio bucket cdc-state; taskmanager on-disk state store" },
+    { "id": "NFR4.2", "status": "OK", "target": "kafka: change topics with 7-day retention; kafka-data volume" },
+    { "id": "NFR4.3", "status": "N/A", "target": "Flink restart strategy is job configuration set in code" },
+    { "id": "NFR9.1", "status": "OK", "target": "monitoring-design: JSON log layout in our Flink image, stdout via docker compose logs" },
+    { "id": "NFR4.5", "status": "OK", "target": "jobmanager REST /jobs/overview read by cdc-control restart" },
+    { "id": "NFR4.4", "status": "OK", "target": "iceberg-rest catalog with upsert tables keyed by primary key" },
+    { "id": "NFR7.1", "status": "OK", "target": "cicd-pipeline: CI stage 1, formatter check" },
+    { "id": "NFR7.2", "status": "OK", "target": "cicd-pipeline: CI stage 2, Checkstyle" },
+    { "id": "NFR7.3", "status": "OK", "target": "cicd-pipeline: CI stage 8, JaCoCo 80%" },
+    { "id": "NFR7.4", "status": "OK", "target": "cicd-pipeline: .github/workflows/build.yml gates landing on master" },
+    { "id": "NFR8.1", "status": "OK", "target": "compose.yaml and derived Dockerfiles use exact image tags" },
+    { "id": "NFR8.2", "status": "OK", "target": "parent POM manages exact dependency and plugin versions" },
+    { "id": "NFR8.3", "status": "OK", "target": "cicd-pipeline: CI stage 3, pin check" }
+  ]
+}

@@ -1,0 +1,10 @@
+[
+  {
+    "uuid": "01a248e5-3141-7900-aff7-226abf4d850c",
+    "slug": "metadata-cdc-pipeline",
+    "dirName": "261206-metadata-cdc-pipeline",
+    "scope": "mvp",
+    "status": "in-flight",
+    "request": "ba292c2b"
+  }
+]

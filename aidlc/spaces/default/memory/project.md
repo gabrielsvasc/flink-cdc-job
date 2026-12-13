@@ -58,11 +58,17 @@
 <!-- Format: - NEVER [behavior] (affirmed [date]) -->
 <!-- Example: - NEVER throw exceptions across service layer boundaries (affirmed 2026-05-17) -->
 
+- NEVER load real or personal data into the pipeline; use synthetic data only. (affirmed 2026-12-06)
+
+- NEVER commit credentials or secrets to the repository. (affirmed 2026-12-06)
+
 ## Mandated
 
 <!-- Populated by practices-discovery affirmation gate. -->
 <!-- Format: - ALWAYS [behavior] (affirmed [date]) -->
 <!-- Example: - ALWAYS use Result<T,E> for fallible operations in service layer (affirmed 2026-05-17) -->
+
+- ALWAYS pin the versions of PostgreSQL, Kafka, Flink, Iceberg and their connectors. (affirmed 2026-12-06)
 
 ## Corrections
 

@@ -1,0 +1,25 @@
+{
+  "stage": "nfr-design",
+  "unit": "u1-walking-skeleton",
+  "upstream_ids": ["NFR1.1","NFR1.2","NFR1.3","NFR2.1","NFR6.1","NFR6.2","NFR6.3","NFR6.4","NFR6.5","NFR6.6","NFR3.1","NFR5.1","NFR5.2","NFR4.1","NFR4.2","NFR4.3","NFR4.4","NFR4.5"],
+  "coverage": [
+    { "id": "NFR1.1", "status": "OK", "target": "performance-design: one 10 s setting drives saved state and Iceberg commits" },
+    { "id": "NFR1.2", "status": "OK", "target": "performance-design: smoke polls every 2 s with a 120 s deadline per phase" },
+    { "id": "NFR1.3", "status": "OK", "target": "performance-design: freshness budget split, measured in U6" },
+    { "id": "NFR2.1", "status": "OK", "target": "performance-design: chunked copy of 1,024 rows interleaved with live changes" },
+    { "id": "NFR6.1", "status": "OK", "target": "security-design: ports bound to 127.0.0.1 with a Compose build check" },
+    { "id": "NFR6.2", "status": "OK", "target": "security-design: env vars from untracked .env, .env.example, secret scan in the build" },
+    { "id": "NFR6.3", "status": "OK", "target": "security-design: cdc_setup / cdc_capture / cdc_checker rights; setup user owns publication and signal table" },
+    { "id": "NFR6.4", "status": "OK", "target": "security-design: masked settings, no settings field in logs, config provider for the connector password" },
+    { "id": "NFR6.5", "status": "OK", "target": "security-design: fixed-seed generator and generated marker row" },
+    { "id": "NFR6.6", "status": "OK", "target": "security-design: safe YAML loader, 1 MB / 50 anchors / depth 20, names checked against the catalog" },
+    { "id": "NFR3.1", "status": "OK", "target": "scalability-design: CDC_JOB_PARALLELISM with 2 task slots" },
+    { "id": "NFR5.1", "status": "OK", "target": "scalability-design: mem_limit per service totalling 10 GB, build check at 12 GB" },
+    { "id": "NFR5.2", "status": "OK", "target": "scalability-design: state store capped by managed memory; verify reads out-of-memory flags" },
+    { "id": "NFR4.1", "status": "OK", "target": "reliability-design: exactly-once saves every 10 s to MinIO, on-disk state store, last 3 kept" },
+    { "id": "NFR4.2", "status": "OK", "target": "reliability-design: 7-day topic retention, replication slot and Connect positions kept" },
+    { "id": "NFR4.3", "status": "OK", "target": "reliability-design: fixed-delay restart, 3 attempts 10 s apart" },
+    { "id": "NFR4.4", "status": "OK", "target": "reliability-design: Iceberg upsert keyed by primary key" },
+    { "id": "NFR4.5", "status": "OK", "target": "reliability-design: restart reads job state via Flink REST and picks saved state or fresh start" }
+  ]
+}

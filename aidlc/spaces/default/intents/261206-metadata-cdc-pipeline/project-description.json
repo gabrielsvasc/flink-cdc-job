@@ -1,0 +1,1 @@
+"I want to build a full CDC project using flink, kafka, iceberg and postgresql.\nThe flink job must be metadata-driven, turning every new table in a metadata NOT a job."
